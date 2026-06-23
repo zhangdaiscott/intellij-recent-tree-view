@@ -22,10 +22,11 @@ class TreeBuilder(val settings: RecentProjectsTreeViewSettingsState) {
             return tree
         }
 
-        val rootNode = createRootNode(paths[0])
+        val hideWindowsRoot = settings.hideWindowsDriveLetter
+        val rootNode = createRootNode(paths[0], hideWindowsRoot)
         logger.debug("Created root node for path: '${paths[0]}'")
         for (pathStr in paths) {
-            addPathAsNode(rootNode, pathStr)
+            addPathAsNode(rootNode, pathStr, hideWindowsRoot)
             logger.debug("Added node for path: '$pathStr'")
         }
 

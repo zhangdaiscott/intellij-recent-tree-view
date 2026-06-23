@@ -11,10 +11,10 @@ val UNIX_FILE_SEPARATOR = "/"
 
 private val LOG = Logger.getInstance("#org.livitbox.intellijrecenttreeview.utils.TreeUtils")
 
-fun createRootNode(path: Path): TreeNodeBranch {
+fun createRootNode(path: Path, hideWindowsRoot: Boolean = false): TreeNodeBranch {
     val rootNode = TreeNodeBranch(ROOT_NAME, "", null)
     var currentNode: AnAction = rootNode
-    for (pathIteration in path.iterateSubpaths()) {
+    for (pathIteration in path.iterateSubpaths(hideWindowsRoot)) {
         val key = pathIteration.subpath.toString()
         val fullPath = pathIteration.fullPath.toString()
         val newNode: AnAction
@@ -38,9 +38,9 @@ fun createRootNode(path: Path): TreeNodeBranch {
     return rootNode
 }
 
-fun addPathAsNode(rootNode: TreeNodeBranch, path: Path) {
+fun addPathAsNode(rootNode: TreeNodeBranch, path: Path, hideWindowsRoot: Boolean = false) {
     var currentNode: AnAction = rootNode
-    for (pathIteration in path.iterateSubpaths()) {
+    for (pathIteration in path.iterateSubpaths(hideWindowsRoot)) {
         val key = pathIteration.subpath.toString()
         val fullPath = pathIteration.fullPath.toString()
         if (currentNode !is TreeNodeBranch) {
@@ -63,10 +63,10 @@ fun addPathAsNode(rootNode: TreeNodeBranch, path: Path) {
     }
 }
 
-private fun Path.iterateSubpaths(): Sequence<PathIteration> = sequence {
+private fun Path.iterateSubpaths(hideWindowsRoot: Boolean = false): Sequence<PathIteration> = sequence {
     for (i in 0..nameCount) {
         if (i == 0) {
-            if (root.toString() != UNIX_FILE_SEPARATOR) {
+            if (!hideWindowsRoot && root.toString() != UNIX_FILE_SEPARATOR) {
                 yield(PathIteration(i, root, root))
             }
             continue

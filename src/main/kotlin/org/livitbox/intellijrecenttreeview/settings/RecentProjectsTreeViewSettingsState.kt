@@ -11,12 +11,14 @@ class RecentProjectsTreeViewSettingsState : PersistentStateComponent<RecentProje
 
     var filterRemovedProjects: Boolean = true
     var sortTreeBranches: Boolean = false
+    var hideWindowsDriveLetter: Boolean = true
 
     override fun getState(): RecentProjectsTreeViewSettingsState = this
 
     override fun loadState(state: RecentProjectsTreeViewSettingsState) {
         this.filterRemovedProjects = state.filterRemovedProjects
         this.sortTreeBranches = state.sortTreeBranches
+        this.hideWindowsDriveLetter = state.hideWindowsDriveLetter
     }
 
     companion object {
