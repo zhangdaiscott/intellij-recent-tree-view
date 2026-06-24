@@ -1,8 +1,10 @@
 package org.livitbox.intellijrecenttreeview.settings
 
-import com.intellij.openapi.components.*
+import com.intellij.openapi.components.PersistentStateComponent
+import com.intellij.openapi.components.ServiceManager
+import com.intellij.openapi.components.State
+import com.intellij.openapi.components.Storage
 
-@Service(Service.Level.APP)
 @State(
     name = "RecentProjectsTreeViewSettingsState",
     storages = [Storage("RecentProjectsTreeViewSettings.xml")]
@@ -23,6 +25,6 @@ class RecentProjectsTreeViewSettingsState : PersistentStateComponent<RecentProje
 
     companion object {
         val instance: RecentProjectsTreeViewSettingsState
-            get() = service()
+            get() = ServiceManager.getService(RecentProjectsTreeViewSettingsState::class.java)
     }
 }

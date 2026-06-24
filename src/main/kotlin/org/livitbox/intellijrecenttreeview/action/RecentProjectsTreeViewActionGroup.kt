@@ -12,27 +12,27 @@ import org.livitbox.intellijrecenttreeview.utils.isRecentProjectRemoved
 
 class RecentProjectsTreeViewActionGroup : ActionGroup("Recent Projects Tree", true) {
 
-    private val treeBuilder: TreeBuilder;
-    private val settings = RecentProjectsTreeViewSettingsState.instance
-
-    init {
-        treeBuilder = TreeBuilder(settings)
-    }
-
     override fun getChildren(e: AnActionEvent?): Array<AnAction> {
-        val currentProject: Project? = e?.project
-        var recentProjectsPaths = getListOfRecentProjectsPaths(currentProject)
-        if (settings.filterRemovedProjects) {
-            recentProjectsPaths = recentProjectsPaths.filter { !isRecentProjectRemoved(it) }
-        }
-        val tree = treeBuilder.buildTree(recentProjectsPaths)
-        if (currentProject != null) {
-            if (tree.isNotEmpty()) {
-                tree.add(Separator.getInstance())
+        try {
+            val settings = RecentProjectsTreeViewSettingsState.instance
+            val treeBuilder = TreeBuilder(settings)
+            val currentProject: Project? = e?.project
+            var recentProjectsPaths = getListOfRecentProjectsPaths(currentProject)
+            if (settings.filterRemovedProjects) {
+                recentProjectsPaths = recentProjectsPaths.filter { !isRecentProjectRemoved(it) }
             }
-            tree.add(FindRemovedRecentProjectsAction(currentProject))
+            val tree = treeBuilder.buildTree(recentProjectsPaths)
+            if (currentProject != null) {
+                if (tree.isNotEmpty()) {
+                    tree.add(Separator.getInstance())
+                }
+                tree.add(FindRemovedRecentProjectsAction(currentProject))
+            }
+            return tree.toTypedArray()
+        } catch (ex: Throwable) {
+            return arrayOf(object : AnAction("Error: ${ex.javaClass.simpleName}: ${ex.message}") {
+                override fun actionPerformed(e: AnActionEvent) {}
+            })
         }
-
-        return tree.toTypedArray()
     }
 }

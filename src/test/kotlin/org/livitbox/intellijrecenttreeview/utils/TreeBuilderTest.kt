@@ -5,7 +5,6 @@ import com.intellij.openapi.actionSystem.ActionManager
 import com.intellij.openapi.application.Application
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.project.Project
-import kotlinx.collections.immutable.persistentListOf
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.BeforeAll
@@ -26,12 +25,9 @@ class TreeBuilderTest() {
         @BeforeAll
         @JvmStatic
         fun setUpAll() {
-            // Mock Application
-            val mockApp = mock<Application>()
+            val mockApp = mock(Application::class.java)
             ApplicationManager.setApplication(mockApp, mock(Disposable::class.java))
-
-            // Mock ActionManager and return it from Application
-            val mockActionManager = mock<ActionManager>()
+            val mockActionManager = mock(ActionManager::class.java)
             whenever(mockApp.getService(ActionManager::class.java)).thenReturn(mockActionManager)
         }
     }
@@ -45,7 +41,7 @@ class TreeBuilderTest() {
 
     @Test
     fun buildTreeUniqueRoot() {
-        val paths = persistentListOf(
+        val paths = listOf(
             Paths.get("/user1/test1"),
             Paths.get("/user2/test2"),
             Paths.get("/user3/test3")
@@ -59,7 +55,7 @@ class TreeBuilderTest() {
 
     @Test
     fun buildTreeSameRoot() {
-        val paths = persistentListOf(
+        val paths = listOf(
             Paths.get("/user1/test1"),
             Paths.get("/user1/test2"),
             Paths.get("/user2/test3")

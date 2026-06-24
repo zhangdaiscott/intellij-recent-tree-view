@@ -10,7 +10,7 @@ import java.nio.file.Paths
 fun getListOfRecentProjectsPaths(project: Project?): List<Path> {
     return RecentProjectListActionProvider
         .getInstance()
-        .getActions(addClearListItem = false, useGroups = false)
+        .getActions(false)
         .filterIsInstance<ReopenProjectAction>()
         .filter { it.projectPath != project?.basePath }
         .map { Paths.get(it.projectPath) }

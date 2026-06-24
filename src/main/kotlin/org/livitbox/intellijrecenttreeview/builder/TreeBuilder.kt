@@ -1,8 +1,7 @@
 package org.livitbox.intellijrecenttreeview.builder
 
-import com.intellij.openapi.actionSystem.ActionManager
 import com.intellij.openapi.actionSystem.AnAction
-import com.intellij.openapi.diagnostic.logger
+import com.intellij.openapi.diagnostic.Logger
 import org.livitbox.intellijrecenttreeview.model.TreeNodeBranch
 import org.livitbox.intellijrecenttreeview.model.TreeNodeLeaf
 import org.livitbox.intellijrecenttreeview.settings.RecentProjectsTreeViewSettingsState
@@ -12,9 +11,7 @@ import java.nio.file.Path
 
 class TreeBuilder(val settings: RecentProjectsTreeViewSettingsState) {
 
-    private val logger = logger<TreeBuilder>()
-
-    private val actionManager: ActionManager = ActionManager.getInstance()
+    private val logger = Logger.getInstance(TreeBuilder::class.java)
 
     fun buildTree(paths: List<Path>): MutableList<AnAction> {
         val tree = arrayListOf<AnAction>()
@@ -35,14 +32,14 @@ class TreeBuilder(val settings: RecentProjectsTreeViewSettingsState) {
         }
 
         val firstChildWithZeroOrMoreChildren = findFirstChildWithZeroOrMoreChildren(rootNode)
-        tree.addAll(firstChildWithZeroOrMoreChildren.getChildren(actionManager))
+        tree.addAll(firstChildWithZeroOrMoreChildren.getChildren(null))
         return tree
     }
 
     private fun findFirstChildWithZeroOrMoreChildren(rootNode: TreeNodeBranch): TreeNodeBranch {
         var currentNode: TreeNodeBranch = rootNode
         while (true) {
-            val children = currentNode.getChildren(actionManager)
+            val children = currentNode.getChildren(null)
             if (children.size != 1) {
                 return currentNode
             }

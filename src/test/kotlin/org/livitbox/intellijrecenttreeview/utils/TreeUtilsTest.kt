@@ -21,12 +21,9 @@ class TreeUtilsTest {
         @BeforeAll
         @JvmStatic
         fun setUpAll() {
-            // Mock Application
-            val mockApp = mock<Application>()
+            val mockApp = mock(Application::class.java)
             ApplicationManager.setApplication(mockApp, mock(Disposable::class.java))
-
-            // Mock ActionManager and return it from Application
-            val mockActionManager = mock<ActionManager>()
+            val mockActionManager = mock(ActionManager::class.java)
             whenever(mockApp.getService(ActionManager::class.java)).thenReturn(mockActionManager)
         }
     }
